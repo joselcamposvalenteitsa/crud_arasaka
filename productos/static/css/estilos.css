@@ -4,25 +4,26 @@
 
 @font-face {
     font-family: 'ndot';
-    src: url(fonts/ndot57capsregular.otf);
+    src: url('../fonts/ndot57capsregular.otf');
     font-style: normal;
     font-weight: bold;
 }
 
 @font-face {
     font-family: 'ndot';
-    src: url(fonts/ndot57regular.otf);
+    src: url('../fonts/ndot57regular.otf');
     font-style: normal;
     font-weight: 300;
 }
+
 @font-face {
     font-family: 'ndot';
-    src: url(fonts/ndot55regular.otf);
+    src: url('../fonts/ndot55regular.otf');
     font-style: normal;
     font-weight: 400;
 }
 
-header{
+header {
     position: fixed;
     top: 0;
     right: 0;
@@ -36,7 +37,7 @@ header{
     transition: .50s ease all;
 }
 
-header.sticky{
+header.sticky {
     padding: 8px 15%;
     backdrop-filter: blur(35px);
 }
@@ -79,53 +80,33 @@ nav {
 }
 
 section {
-    padding : 70px 15% 60px;
-    /*
-    padding: 70p; aplica a los 4 lados
-    padding: 70px x 15% arriba*/
+    padding: 70px 15% 60px;
 }
 
 .hero {
     width: 100%;
     height: 100vh;
-    /*background: linear-gradient(to left,
-    #11e74d,
-    #23c78e,
-    #05f0d8);*/
-    
-    background: url(img/img2.jpeg);
+    background: url('../img/img2.jpeg');
     background-size: cover;
     background-position: center;
-
-    /*background: linear-gradient(to left,
-    rgba(163, 243, 4, 0.7),
-    rgba(66, 222, 137, 0.7),
-    rgba(3, 255, 204, 0.7)
-    ), url(img/img2.jpeg);
-    background-size: cover;
-    background-position: center;*/
-
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    
 }
 
-
-
-.hero-text h1{
+.hero-text h1 {
     font-family: 'ndot';
     font-weight: bold;
     font-size: 6rem;
 }
 
-.hero-text p{
+.hero-text p {
     font-family: 'ndot';
     font-weight: 300;
     font-size: 1.5rem;
 }
 
-.hero-text h5{
+.hero-text h5 {
     font-family: 'ndot';
     font-weight: 400;
     font-size: 38px;
@@ -156,7 +137,6 @@ section {
     gap: 3rem;
     align-items: center;
     text-align: center;
-
 }
 
 .row-img {
@@ -176,7 +156,7 @@ section {
     display: block;
 }
 
-.row-img img:hover{
+.row-img img:hover {
     transform: scale(1.2);
 }
 
@@ -184,9 +164,6 @@ section {
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-}
-
-.col-content h4:hover {
     color: rgb(93, 218, 212);
 }
 
@@ -208,11 +185,11 @@ section {
     cursor: pointer;
 }
 
-.aviso-img img:hover{
+.aviso-img img:hover {
     transform: scale(1.2);
 }
 
-.aviso-text h5{
+.aviso-text h5 {
     font-size: 22px;
     font-weight: 600;
     color: rgb(84, 169, 84);
@@ -236,14 +213,14 @@ section {
 }
 
 .swiper {
-  width: 100%;
-  height: 300px;
+    width: 100%;
+    height: 300px;
 }
 
-.categoria-tienda{
+.categoria-tienda {
     display: flex;
     align-items: center;
-    gap: 20;
+    gap: 20px;
     padding: 20px;
     border: 1px solid #1f2937;
     border-radius: 16px;
@@ -259,15 +236,12 @@ section {
     border-radius: 12px;
 }
 
-
-
-
-.menu2{
+.menu2 {
     display: flex;
     align-items: center;
 }
 
-#menu-icon{
+#menu-icon {
     font-size: 30px;
     color: #fff;
     z-index: 10001;
@@ -275,33 +249,32 @@ section {
     display: none;
 }
 
-@media (max-width: 960px){
+@media (max-width: 960px) {
     #menu-icon {
         display: block;
     }
 
+    .menu {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        background: #1e7cb7;
+        width: 100%;
+        height: 100vh;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: 100%;
+        padding: 40px 60px;
+        transition: 0.5s ease all;
+    }
 
-.menu {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    background: #1e7cb7;
-    width: 100%;
-    height: 100vh;
-    top: 0;
-    bottom: 0;
-    right:0;
-    left:100%;
-    padding:40px 60px;
-    transition: 0.5s ease all;
-
-}
-
-.menu a {
-    font-size: 2.2rem;
-    margin: 20px 0;}
+    .menu a {
+        font-size: 2.2rem;
+        margin: 20px 0;
+    }
 }
 
 .menu.open {
-    left:0;
+    left: 0;
 }

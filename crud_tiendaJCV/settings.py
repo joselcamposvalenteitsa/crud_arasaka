@@ -11,8 +11,9 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
-import os 
+import os
 import dj_database_url
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -21,12 +22,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-qs58#&w%5cp-0$!oi6@_0y^qoo!ufpbh(0!q6w0#-3v9$m(^n!'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-qs58#&w%5cp-0$!oi6@_0y^qoo!ufpbh(0!q6w0#-3v9$m(^n!'
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = 'RENDER' not in os.environ
 
 ALLOWED_HOSTS = ['*']
+
+CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com']
 
 
 # Application definition
@@ -38,7 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'productos'
+    'productos',
 ]
 
 MIDDLEWARE = [
@@ -74,16 +80,11 @@ WSGI_APPLICATION = 'crud_tiendaJCV.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-'''
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}'''
-DATABASES={
     'default': dj_database_url.config(
-        default='postgresql://josel:G3MrXqBe2Ft8xlW6HjW16O9HDuPdTGM0@dpg-dc6rlnjrjlhs73eg6h90-a.oregon-postgres.render.com/producto_sw2b'
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
     )
 }
 
@@ -122,13 +123,17 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
-if not DEBUG:
-    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-STATICFILES_DIR = [
-    os.path.join(BASE_DIR, 'productos', 'static')
-]
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
 
 
 # Default primary key field type
@@ -137,5 +142,6 @@ STATICFILES_DIR = [
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Redirecciones de login
-LOGIN_URL = '/productos/login'
-LOGIN_REDIRECT_URL = '/productos/'
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'producto_list'
+LOGOUT_REDIRECT_URL = 'index'

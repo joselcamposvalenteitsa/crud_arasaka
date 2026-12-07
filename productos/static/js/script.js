@@ -1,15 +1,15 @@
 const header = document.querySelector('header');
 
 window.addEventListener('scroll', function() {
-    header.classList.toggle('sticky', window.scrollY > 60)
+    header.classList.toggle('sticky', window.scrollY > 60);
 });
 
 const imagenes = [
-    'img/alpha.jpeg',
-    'img/alpha2.jpeg',
-    'img/alpha3.jpeg',
-    'img/alpha4.jpeg'
-]
+    '/static/img/alpha.jpeg',
+    '/static/img/alpha2.jpeg',
+    '/static/img/alpha3.jpeg',
+    '/static/img/alpha4.jpeg'
+];
 
 const heroSection = document.querySelector('.hero');
 const intervalo = 5000;
@@ -23,7 +23,7 @@ function cambiarImagen() {
     ), url(${imagenes[indiceImagen]})`;
     indiceImagen = (indiceImagen + 1) % imagenes.length;
 }
-setInterval(cambiarImagen, intervalo)
+setInterval(cambiarImagen, intervalo);
 
 let menu = document.querySelector('#menu-icon');
 let navbar = document.querySelector('.menu');
@@ -33,15 +33,14 @@ menu.onclick = () => {
 };
 
 var typed = new Typed('#typed', {
-    strings: ['<i>Descubre piezas tecnologicas</i>',
+    strings: [
+        '<i>Descubre piezas tecnologicas</i>',
         'Consultar Precios ',
         'Precios Acequibles',
         'Variedad en componentes'
     ],
-    
     typeSpeed: 50,
     backSpeed: 50,
     loop: true,
     cursorChar: ""
-})
-
+});

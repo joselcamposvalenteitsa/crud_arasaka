@@ -1,24 +1,25 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Arasakas Electronics: Tu sitio para encontrar productos tecnológicos</title>
-        {% load static %}
-        <link rel="stylesheet" href="{% static 'estilos.css' %}">
-        <link href="{% static 'boxicons.min.css' %}" rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+        <link href="{% static 'css/boxicons.min.css' %}" rel="stylesheet">
         <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
     </head>
     <body>
         <header>
-            <a href="#" class="logo">Arasakas Electronics</a>
+            <a href="{% url 'index' %}" class="logo">Arasakas Electronics</a>
             <div class="menu"> 
                 <a href="#Inicio">Inicio</a>
                 <a href="#Perifericos">Periféricos</a>
                 <a href="#Camaras">Cámaras</a>
                 <a href="#Componentes" class="Componentes">Componentes</a>
                 <a href="#Contacto">Contacto</a>
+                <a href="{% url 'producto_list' %}">Productos</a>
             </div>
             <div class="menu2"> 
                 <a href="#"><i class="bx bxl-instagram-alt"></i></a>
@@ -32,7 +33,11 @@
                 <h5 id="typed">Encuentra</h5>
                 <h1>Tus componentes electrónicos</h1>
                 <p>Descubre nuestra variedad de componentes <br> Descubre que se adapta a tus necesidades</p>
-                <a href="#" class="btn">Crea tu cuenta</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'producto_list' %}" class="btn">Ver productos</a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn">Crea tu cuenta</a>
+                {% endif %}
             </div>
         </section>
 
@@ -40,28 +45,28 @@
             <div data-aos="zoom-in-up" class="col-content">
                 <div class="row" id="Perifericos">
                     <div class="row-img">
-                        <img src="img/im3.jpeg" alt="Periféricos"> 
+                        <img src="{% static 'img/im3.jpeg' %}" alt="Periféricos"> 
                     </div>
                     <h4>Periféricos más buscados</h4>
                 </div>
          
                 <div class="row" id="Componentes">
                     <div class="row-img">
-                        <img src="img/im4.jpg" alt="Componentes">
+                        <img src="{% static 'img/im4.jpg' %}" alt="Componentes">
                     </div>
                     <h4>Componentes más buscados</h4>
                 </div>
 
                 <div class="row"> 
                     <div class="row-img">
-                        <img src="img/im5.jpg" alt="Celulares">
+                        <img src="{% static 'img/im5.jpg' %}" alt="Celulares">
                     </div>
                     <h4>Mejores Celulares</h4>
                 </div>
 
                 <div class="row" id="Camaras">
                     <div class="row-img">
-                        <img src="img/im6.jpg" alt="Cámaras">
+                        <img src="{% static 'img/im6.jpg' %}" alt="Cámaras">
                     </div>
                     <h4>Cámaras de Seguridad</h4>
                 </div>
@@ -70,13 +75,13 @@
 
         <section class="aviso">
             <div class="aviso-img">
-                <img src="img/im7.jpg" alt="Promociones"> 
+                <img src="{% static 'img/im7.jpg' %}" alt="Promociones"> 
             </div>
             <div class="aviso-text">
                 <h5>Consigue las mejores promociones</h5>
                 <h2>Cotiza los mejores componentes</h2>
                 <p>Explora la variedad de productos que ofrecemos</p>
-                <a href="#" class="btn">Explora</a>
+                <a href="{% url 'producto_list' %}" class="btn">Explora</a>
             </div>
         </section>
 
@@ -115,33 +120,33 @@
                     <!-- Slides -->
                     <div class="swiper-slide">
                         <article class="categoria-tienda">
-                            <img class="cat-tiemda-imagen" src="img/im4.jpg" alt="Gráficas">
+                            <img class="cat-tiemda-imagen" src="{% static 'img/im4.jpg' %}" alt="Gráficas">
                             <div class="categoria-tienda-content">
                                 <h3>Gráficas</h3>
                                 <p>Fabricantes, Distribuidores</p>
-                                <a href="#" class="categoria-tienda-link">Explorar</a>
+                                <a href="{% url 'producto_list' %}" class="categoria-tienda-link">Explorar</a>
                             </div>
                         </article>
                     </div>
 
                     <div class="swiper-slide">
                         <article class="categoria-tienda">
-                            <img class="cat-tiemda-imagen" src="img/imgamd.jpeg" alt="Procesadores">
+                            <img class="cat-tiemda-imagen" src="{% static 'img/imgamd.jpeg' %}" alt="Procesadores">
                             <div class="categoria-tienda-content">
                                 <h3>Procesadores</h3>
                                 <p>Gamas Alta, Media, Entrada</p>
-                                <a href="#" class="categoria-tienda-link">Explorar</a>
+                                <a href="{% url 'producto_list' %}" class="categoria-tienda-link">Explorar</a>
                             </div>
                         </article>
                     </div>
 
                     <div class="swiper-slide">
                         <article class="categoria-tienda">
-                            <img class="cat-tiemda-imagen" src="img/im5.jpg" alt="Gráficas">
+                            <img class="cat-tiemda-imagen" src="{% static 'img/im5.jpg' %}" alt="Celulares">
                             <div class="categoria-tienda-content">
                                 <h3>Celulares</h3>
                                 <p>Marcas, Modelos</p>
-                                <a href="#" class="categoria-tienda-link">Explorar</a>
+                                <a href="{% url 'producto_list' %}" class="categoria-tienda-link">Explorar</a>
                             </div>
                         </article>
                     </div>
@@ -162,7 +167,7 @@
         <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
         <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-        <script src="{% static 'script.js' %}"></script>
+        <script src="{% static 'js/script.js' %}"></script>
         <script>
             AOS.init();
             
